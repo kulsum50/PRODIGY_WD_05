@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather App</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.weather {
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 320px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #00e5ff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#result {
+    margin-top: 15px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="weather">
+    <h2>Weather App</h2>
+    <input id="city" placeholder="Enter city name">
+    <br>
+    <button onclick="getWeather()">Get Weather</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const apiKey = "fce593bdac79a6af39c51a343299caf9";
+
+function getWeather() {
+    const city = document.getElementById("city").value;
+    const result = document.getElementById("result");
+
+    if (city === "") {
+        result.innerText = "Please enter a city name";
+        return;
+    }
+
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.cod !== 200) {
+                result.innerText = data.message;
+                return;
+            }
+
+            result.innerHTML = `
+                <p><b>${data.name}</b></p>
+                <p>🌡 Temperature: ${data.main.temp} °C</p>
+                <p>☁ Weather: ${data.weather[0].description}</p>
+                <p>💧 Humidity: ${data.main.humidity}%</p>
+            `;
+        })
+        .catch(() => {
+            result.innerText = "Error fetching weather data";
+        });
+}
+</script>
+
+</body>
+</html>
